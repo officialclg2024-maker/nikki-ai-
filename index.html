@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nikki AI Advanced Chatbot</title>
+    <meta name="theme-color" content="#0f766e">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="workspace">
+      <section class="chat-panel" aria-label="Nikki AI chatbot">
+        <header class="topbar">
+          <div class="brand">
+            <div class="logo" aria-hidden="true">N</div>
+            <div>
+            <p class="eyebrow">Friendly AI Companion</p>
+              <h1>Nikki AI</h1>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button id="install-app" class="install-button" type="button">Install</button>
+            <button id="export-chat" class="icon-button" type="button" title="Export transcript" aria-label="Export transcript">v</button>
+            <button id="clear-chat" class="icon-button" type="button" title="Clear chat" aria-label="Clear chat">x</button>
+          </div>
+        </header>
+
+        <section class="context-strip" aria-label="Session context">
+          <div>
+            <span class="metric-label">Mode</span>
+            <strong id="mode-label">Friend</strong>
+          </div>
+          <div>
+            <span class="metric-label">Confidence</span>
+            <strong id="confidence-label">Ready</strong>
+          </div>
+          <div>
+            <span class="metric-label">Lead</span>
+            <strong id="lead-label">Open</strong>
+          </div>
+        </section>
+
+        <section id="messages" class="messages" aria-live="polite" aria-label="Conversation"></section>
+
+        <section class="quick-actions" aria-label="Suggested prompts">
+          <button type="button" data-prompt="I want to build a chatbot like a friend">Friendly bot</button>
+          <button type="button" data-prompt="Can you help me plan my chatbot?">Plan with me</button>
+          <button type="button" data-prompt="I feel confused about what to build">I am confused</button>
+          <button type="button" data-prompt="Can you connect me to support?">Support</button>
+        </section>
+
+        <form id="chat-form" class="composer" autocomplete="off">
+          <label class="sr-only" for="user-input">Message Nikki AI</label>
+          <input id="user-input" name="message" type="text" placeholder="Talk to Nikki like a friend..." required>
+          <button type="submit">Send</button>
+        </form>
+      </section>
+
+      <aside class="side-panel" aria-label="Assistant controls and analytics">
+        <section class="card">
+          <h2>Personality</h2>
+          <div class="segmented" role="group" aria-label="Response mode">
+            <button class="active" type="button" data-mode="hybrid">Friend</button>
+            <button type="button" data-mode="retrieval">Focused</button>
+            <button type="button" data-mode="patterns">Quick</button>
+          </div>
+          <div class="engine-list">
+            <div><span>Patterns</span><strong id="pattern-count">0</strong></div>
+            <div><span>Retrieved</span><strong id="retrieval-count">0</strong></div>
+            <div><span>Fallback</span><strong id="fallback-count">0</strong></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>What I Know</h2>
+          <dl class="lead-list">
+            <div><dt>Name</dt><dd id="lead-name">Not captured</dd></div>
+            <div><dt>Email</dt><dd id="lead-email">Not captured</dd></div>
+            <div><dt>Need</dt><dd id="lead-need">Listening</dd></div>
+            <div><dt>Priority</dt><dd id="lead-priority">Normal</dd></div>
+          </dl>
+        </section>
+
+        <section class="card">
+          <h2>Knowledge</h2>
+          <div id="knowledge-list" class="knowledge-list"></div>
+        </section>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

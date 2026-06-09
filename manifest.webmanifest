@@ -1,0 +1,18 @@
+{
+  "name": "Nikki AI Friendly Chatbot",
+  "short_name": "Nikki AI",
+  "description": "A friendly personal AI chatbot with retrieval, quick replies, memory-style context, and install support.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf2f7",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
